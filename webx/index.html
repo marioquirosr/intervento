@@ -49,14 +49,12 @@ img{display:block}
 .hero h1 span{color:var(--lila)}
 .hero .btn-lila{margin-top:36px}
 .hero .pixie{width:clamp(150px,21vw,254px);margin-right:8%}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(255,255,255,.35);border-radius:10px;overflow:hidden}
-.tab{min-height:44px;font-size:14px;font-weight:600;color:#fff;border-left:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;gap:10px}
-.tab:first-child{border-left:0}
-.tab:hover{background:rgba(255,255,255,.06)}
-.tab[aria-selected="true"]{background:var(--lila);color:var(--ink)}
-.tab .dot{width:8px;height:8px;border-radius:50%;background:#33d6ff;display:none}
-.tab[aria-selected="true"] .dot{display:block}
-.paso{min-height:24px;padding:16px 0 44px;color:rgba(255,255,255,.72);font-size:15px;font-weight:500;text-align:center}
+.pasos-t{font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-0.03em;padding-top:8px}
+.pasos{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-bottom:64px}
+.pasos li{border-top:1px solid rgba(255,255,255,.25);padding-top:22px;display:flex;flex-direction:column;gap:10px}
+.pasos .n{width:34px;height:34px;border-radius:50%;background:var(--lila);color:var(--ink);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.pasos b{font-size:20px;font-weight:800;letter-spacing:-0.02em}
+.pasos p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.72);font-weight:500}
 
 /* Ventajas */
 .sec{padding:96px 0}
@@ -88,34 +86,25 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 .col .plazo{font-size:20px;font-weight:500;margin-top:10px}
 .col .fila{font-size:18px;font-weight:600}
 .col .fila small{display:block;font-size:15px;font-weight:500;color:var(--gris);margin-top:6px}
-.caja{border:1.5px solid var(--linea);border-radius:14px;padding:24px 22px}
-.suma{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700;padding-bottom:16px;border-bottom:1.5px solid var(--linea)}
-.suma svg{transition:transform .25s}
-.suma[aria-expanded="true"] svg{transform:rotate(45deg)}
-.extras{display:none;flex-direction:column;gap:2px;padding:12px 0 4px;border-bottom:1.5px solid var(--linea)}
-.extras.abierto{display:flex}
-.extra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 8px;border-radius:10px;font-size:15px;font-weight:600}
-.extra:hover{background:var(--lila-suave)}
-.extra input{width:18px;height:18px;accent-color:var(--ink);margin:0 10px 0 0;flex:none}
-.extra label{display:flex;align-items:center;cursor:pointer}
-.extra .pr{color:var(--gris);white-space:nowrap}
-.extra.inc{opacity:.5}
-.total-l{font-size:20px;font-weight:700;margin-top:22px}
-.total{font-size:clamp(48px,5.4vw,70px);font-weight:800;letter-spacing:-0.04em;line-height:1.05;margin-top:6px}
-.mensual{font-size:15px;font-weight:600;color:var(--gris);min-height:20px}
-.caja .btn-lila{width:100%;justify-content:center;font-size:19px;min-height:58px;margin-top:16px}
+.col{cursor:default}
+.caja{border:1.5px solid var(--linea);border-radius:14px;padding:30px 26px;display:flex;flex-direction:column;gap:14px;align-self:stretch;background:var(--navy);color:#fff}
+.caja h3{font-size:clamp(26px,2.6vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.1}
+.caja p{font-size:16px;line-height:1.55;font-weight:500;color:rgba(255,255,255,.75)}
+.caja ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.caja li{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.caja .btn-lila{margin-top:auto;justify-content:center;font-size:18px;min-height:58px}
 .nota{font-size:14px;font-weight:500;color:var(--gris);margin-top:14px}
 
 /* Trabajos */
-.trabajos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
+.trabajos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
 .trabajo{display:flex;flex-direction:column;border:1.5px solid var(--linea);border-radius:18px;overflow:hidden;transition:transform .2s}
 .trabajo:hover{transform:translateY(-4px)}
 .trabajo .media{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
 .trabajo .media img{max-width:42%;max-height:46%;object-fit:contain}
-.trabajo .info{padding:24px 26px 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1.5px solid var(--linea)}
-.trabajo h3{font-size:26px;font-weight:800;letter-spacing:-0.02em}
+.trabajo .info{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1;border-top:1.5px solid var(--linea)}
+.trabajo h3{font-size:24px;font-weight:800;letter-spacing:-0.02em}
 .trabajo p{font-size:16px;font-weight:500;color:var(--gris);margin-top:6px}
-.trabajo .ver{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;white-space:nowrap;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.trabajo .ver{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;white-space:nowrap;border-bottom:2px solid var(--ink);padding-bottom:2px}
 
 /* Footer */
 .foot{background:var(--navy);color:#fff;margin-top:24px}
@@ -132,6 +121,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
   .ventajas .izq{padding-right:0;border-right:0}
   .ventajas ul{padding-left:0}
   .paq{grid-template-columns:1fr}
+  .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .trabajos{grid-template-columns:1fr}
   .foot-row{flex-wrap:wrap}
 }
@@ -139,13 +129,10 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
   .wrap{padding:0 18px}
   .hero-row{padding:48px 18px 56px;gap:20px}
   .hero .pixie{width:120px;align-self:flex-start;margin:-20px -20px 0 0}
-  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tab:nth-child(3){border-left:0}
-  .tab:nth-child(n+3){border-top:1px solid rgba(255,255,255,.35)}
+  .pasos{grid-template-columns:1fr;gap:20px}
   .sec{padding:64px 0}
   .col .c{padding:18px 14px}
   .col .nom{gap:10px}
-  .radio{width:24px;height:24px}
   .foot .pixie{display:none}
 }
 </style>
@@ -174,13 +161,13 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 </div>
 </div>
 <div class="wrap" id="como">
-<div class="tabs" role="tablist" aria-label="Cómo funciona">
-<button class="tab" role="tab" aria-selected="true"><span class="dot"></span>Conversamos</button>
-<button class="tab" role="tab" aria-selected="false"><span class="dot"></span>La construimos</button>
-<button class="tab" role="tab" aria-selected="false"><span class="dot"></span>La revisas</button>
-<button class="tab" role="tab" aria-selected="false"><span class="dot"></span>Te la entregamos</button>
-</div>
-<p class="paso" id="paso" aria-live="polite">Nos cuentas qué es tu negocio y qué necesitas.</p>
+<h2 class="pasos-t">Cómo funciona</h2>
+<ol class="pasos">
+<li><span class="n">1</span><b>Conversamos</b><p>Una llamada corta para entender tu negocio, a quién le vendes y qué quieres lograr con tu web.</p></li>
+<li><span class="n">2</span><b>La construimos</b><p>La diseñamos y escribimos desde cero, con tu logo, tus colores y tu forma de hablar.</p></li>
+<li><span class="n">3</span><b>La revisas</b><p>Te la mostramos antes de publicarla. Nos dices qué cambiar y lo ajustamos.</p></li>
+<li><span class="n">4</span><b>Te la entregamos</b><p>La publicamos con dominio, hosting y correo a tu nombre, lista para compartir.</p></li>
+</ol>
 </div>
 </header>
 
@@ -211,29 +198,22 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <h2 class="h-big sec-title">Ármala a tu medida.</h2>
 <div class="paq">
 <div class="tabla">
-<button class="col" data-plan="basico" aria-pressed="false">
-<span class="c nom"><span class="radio"></span>Básico</span>
+<div class="col">
+<span class="c nom">Básico</span>
 <span class="c"><span class="precio" style="display:block">$250</span><span class="plazo" style="display:block">72 horas</span></span>
 <span class="c fila">1 página<small>WhatsApp, mapa y textos. 1 ronda de cambios.</small></span>
-</button>
-<button class="col on" data-plan="completo" aria-pressed="true">
-<span class="c nom"><span class="radio"></span>Completo</span>
+</div>
+<div class="col on">
+<span class="c nom">Completo</span>
 <span class="c"><span class="precio" style="display:block">$450</span><span class="plazo" style="display:block">5 días</span></span>
 <span class="c fila">Hasta 5 páginas<small>Más formulario y Google Business. 2 rondas de cambios.</small></span>
-</button>
+</div>
 </div>
 <div class="caja">
-<button class="suma" id="suma" aria-expanded="false" aria-controls="extras">Suma lo que necesites<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
-<div class="extras" id="extras">
-<div class="extra" data-id="pagina"><label><input type="checkbox" data-price="60">Página adicional</label><span class="pr">+$60</span></div>
-<div class="extra" data-id="editable"><label><input type="checkbox" data-price="120">Sección que tú editas</label><span class="pr">+$120</span></div>
-<div class="extra" data-id="google"><label><input type="checkbox" data-price="40">Google Business</label><span class="pr">+$40</span></div>
-<div class="extra" data-id="mant"><label><input type="checkbox" data-price="35" data-mensual="1">Mantenimiento</label><span class="pr">+$35 al mes</span></div>
-</div>
-<p class="total-l">Total estimado</p>
-<p class="total" id="total">$450</p>
-<p class="mensual" id="mensual"></p>
-<a class="btn btn-lila" href="https://wa.link/f4095r" target="_blank" rel="noopener">Hablemos por WhatsApp<svg class="arrow" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+<h3>¿Tu negocio pide algo más?</h3>
+<p>Reservas, pagos en línea, una tienda o una idea que no ves en ningún plan. Lo pensamos contigo y te damos el precio de lo que de verdad necesitas.</p>
+<ul><li>Reservas</li><li>Pagos en línea</li><li>Tienda</li><li>Lo que se te ocurra</li></ul>
+<a class="btn btn-lila" href="https://wa.link/f4095r" target="_blank" rel="noopener">Contáctanos<svg class="arrow" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </div>
 </div>
 <p class="nota">Dominio, hosting y correo los pagas tú directo y quedan a tu nombre.</p>
@@ -247,6 +227,10 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <h2 class="h-big sec-title">Lo que hemos hecho.</h2>
 <p class="sec-sub">Cada web, hecha a partir de su marca.</p>
 <div class="trabajos">
+<a class="trabajo" href="https://getintervento.com" target="_blank" rel="noopener">
+<span class="media" style="background:#121014"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3vw,40px);letter-spacing:-0.04em;color:#fff">intervento<span style="color:#fe2f7e">.</span></span></span>
+<span class="info"><span><h3>Intervento</h3><p>Firma de IA para negocios.</p></span><span class="ver">Ver web<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></span>
+</a>
 <a class="trabajo" href="https://brandtorevenue.agency" target="_blank" rel="noopener">
 <span class="media" style="background:var(--lila-suave)"><img src="../logo-b2r.png" alt="Brand to Revenue"></span>
 <span class="info"><span><h3>Brand to Revenue</h3><p>Consultora de marketing y negocio.</p></span><span class="ver">Ver web<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></span>
@@ -277,33 +261,6 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <script>
 (function(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(document.querySelectorAll('.pixie video'),function(v){v.removeAttribute('autoplay');v.pause();});}
-  var pasos=['Nos cuentas qué es tu negocio y qué necesitas.','La hacemos desde cero, con tu identidad y sin plantillas.','Revisas cada parte y ajustamos lo que haga falta.','Lista en 72 horas, con dominio, hosting y correo a tu nombre.'];
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  tabs.forEach(function(t,k){t.addEventListener('click',function(){
-    tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===k?'true':'false');});
-    document.getElementById('paso').textContent=pasos[k];
-  });});
-
-  var base='completo';
-  var cols=[].slice.call(document.querySelectorAll('.col'));
-  var extras=[].slice.call(document.querySelectorAll('.extra'));
-  function render(){
-    var total=base==='basico'?250:450, mensual=0;
-    cols.forEach(function(c){var on=c.dataset.plan===base;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);});
-    extras.forEach(function(x){
-      var cb=x.querySelector('input'), inc=x.dataset.id==='google'&&base==='completo';
-      x.classList.toggle('inc',inc); cb.disabled=inc; if(inc) cb.checked=false;
-      x.querySelector('.pr').textContent=inc?'Incluido':(cb.dataset.mensual?'+$35 al mes':'+$'+cb.dataset.price);
-      if(cb.checked){ if(cb.dataset.mensual) mensual+=+cb.dataset.price; else total+=+cb.dataset.price; }
-    });
-    document.getElementById('total').textContent='$'+total;
-    document.getElementById('mensual').textContent=mensual?'+ $'+mensual+' al mes':'';
-  }
-  cols.forEach(function(c){c.addEventListener('click',function(){base=c.dataset.plan;render();});});
-  extras.forEach(function(x){x.querySelector('input').addEventListener('change',render);});
-  var suma=document.getElementById('suma'), box=document.getElementById('extras');
-  suma.addEventListener('click',function(){var a=suma.getAttribute('aria-expanded')!=='true';suma.setAttribute('aria-expanded',a);box.classList.toggle('abierto',a);});
-  render();
 })();
 </script>
 </body>
