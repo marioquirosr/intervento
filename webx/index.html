@@ -54,7 +54,7 @@ img{display:block}
 
 .burbuja .fantasma{visibility:hidden}
 .burbuja .tipeo{position:absolute;inset:0;padding:inherit;white-space:pre-line}
-.burbuja .cursor{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:#fff;border-radius:2px;animation:parpadeo .9s steps(1) infinite}
+.burbuja .cursor{display:inline-block;width:2px;height:1.05em;margin-left:2px;margin-right:-4px;vertical-align:-2px;background:#fff;border-radius:2px;animation:parpadeo .9s steps(1) infinite}
 .burbuja .cursor.fuera{opacity:0;transition:opacity .4s;animation:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @keyframes parpadeo{50%{opacity:0}}
@@ -115,7 +115,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 .caja ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .caja li{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
 .caja .btn-lila{margin-top:auto;justify-content:center;font-size:18px;min-height:58px}
-.nota{font-size:14px;font-weight:500;color:var(--gris);margin-top:14px}
+.nota{font-size:14px;font-weight:500;color:var(--gris);margin-top:16px}
 
 /* Trabajos */
 .trabajos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
@@ -128,9 +128,11 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 .trabajo p{font-size:16px;font-weight:500;color:var(--gris);margin-top:6px}
 .trabajo .ver{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;white-space:nowrap;border-bottom:2px solid var(--ink);padding-bottom:2px}
 
+.marca-int{font-size:clamp(28px,3vw,40px)}
 /* Footer */
 .foot{background:var(--navy);color:#fff;margin-top:24px}
-.foot-row{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:72px 0 56px}
+.foot-row{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"t p b";align-items:center;gap:32px;padding:72px 0 56px}
+.foot-row h2{grid-area:t}.foot-row .pixie{grid-area:p;justify-self:center}.foot-row .btn{grid-area:b}
 .foot h2{font-size:clamp(44px,5.6vw,72px);letter-spacing:-0.045em}
 .foot .pixie{width:clamp(120px,14vw,165px)}
 .foot-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding:24px 0 32px;font-size:14px;font-weight:500;color:rgba(255,255,255,.6)}
@@ -144,20 +146,56 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
   .ventajas ul{padding-left:0}
   .paq{grid-template-columns:1fr}
   .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .trabajos{grid-template-columns:1fr}
-  .foot-row{flex-wrap:wrap}
+  .trabajos{grid-template-columns:1fr;gap:16px}
+  .trabajo{flex-direction:row}
+  .trabajo .media{width:42%;height:auto;min-height:170px;flex:none}
+  .trabajo .media img{height:auto;width:100%;max-width:200px}
+  .trabajo .info{border-top:0;border-left:1.5px solid var(--linea)}
+  .marca-int{font-size:clamp(20px,4.6vw,32px)}
+  .foot-row{grid-template-columns:1fr auto;grid-template-areas:"t p" "b b";gap:28px}
+  .foot-row .btn{justify-self:start}
 }
 @media (max-width:600px){
-  .wrap{padding:0 18px}
-  .hero-row{padding:48px 18px 56px;gap:20px}
-  .hero-row{flex-direction:column;align-items:stretch}
-  .hero .pixie{order:-1;width:120px;align-self:flex-end;margin:-28px -14px -36px 0}
-  .burbuja{font-size:13px;padding:10px 14px;right:82%;top:22%}
-  .pasos{grid-template-columns:1fr;gap:20px}
+  .wrap{padding:0 20px}
+  .nav{padding:18px 0}
+  .nav img{width:84px;height:auto}
+  .hero-row{flex-direction:column;align-items:stretch;padding:40px 20px 8px;gap:0}
+  .hero h1{font-size:44px}
+  .hero .btn-lila{margin-top:28px;align-self:flex-start}
+  .hero .pixie{align-self:center;width:200px;margin:40px 0 -10px}
+  .burbuja{right:auto;left:50%;top:-14px;transform:translate(-50%,8px) scale(.96);font-size:14px;padding:11px 16px;border-radius:20px;transform-origin:bottom center;animation-name:burbuja-m}
+  @keyframes burbuja-m{to{opacity:1;transform:translate(-50%,0)}}
+  .pasos-t{font-size:24px;padding-top:16px}
+  .pasos{grid-template-columns:1fr;gap:0;margin-top:12px;padding-bottom:48px}
+  .pasos li{display:grid;grid-template-columns:34px 1fr;column-gap:14px;row-gap:4px;padding:18px 0}
+  .pasos li .n{grid-row:span 2}
+  .pasos b{font-size:18px;align-self:center}
+  .pasos p{grid-column:2;font-size:14px}
   .sec{padding:64px 0}
-  .col .c{padding:18px 14px}
-  .col .nom{gap:10px}
-  .foot .pixie{display:none}
+  .sec-title{font-size:36px}
+  .sec-sub{font-size:18px}
+  .ventajas{margin-top:36px;gap:32px}
+  .pill-mail{font-size:22px;padding:14px 22px}
+  .ventajas .izq p{font-size:16px}
+  .ventajas li{font-size:18px;padding:16px 0}
+  .paq{margin-top:36px;gap:24px}
+  .col .c{padding:16px 14px}
+  .col .nom{font-size:20px}
+  .col .precio{font-size:40px}
+  .col .plazo{font-size:16px}
+  .col .fila{font-size:16px}
+  .col .fila small{font-size:13px}
+  .caja{padding:24px 20px}
+  .trabajos{margin-top:36px}
+  .trabajo .media{width:38%;min-height:140px}
+  .trabajo .info{padding:16px}
+  .trabajo h3{font-size:19px}
+  .trabajo p{font-size:14px}
+  .foot-row{padding:56px 0 40px}
+  .foot h2{font-size:40px}
+  .foot .pixie{width:110px}
+  .foot-row .btn{width:100%;justify-content:center;font-size:18px!important}
+  .foot-bot{flex-direction:column;align-items:flex-start;gap:12px}
 }
 </style>
 </head>
@@ -221,6 +259,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <div class="wrap">
 <h2 class="h-big sec-title">Ármala a tu medida.</h2>
 <div class="paq">
+<div>
 <div class="tabla">
 <div class="col">
 <span class="c nom">Básico</span>
@@ -233,6 +272,8 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <span class="c fila">Hasta 5 páginas<small>Más formulario y Google Business. 2 rondas de cambios.</small></span>
 </div>
 </div>
+<p class="nota">Dominio, hosting y correo quedan a tu nombre. Son tuyos desde el primer día.</p>
+</div>
 <div class="caja">
 <h3>¿Tu negocio pide algo más?</h3>
 <p>Reservas, pagos en línea, una tienda o una idea que no ves en ningún plan. Lo pensamos contigo y te damos el precio de lo que de verdad necesitas.</p>
@@ -240,7 +281,6 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <a class="btn btn-lila" href="https://wa.link/f4095r" target="_blank" rel="noopener">Contáctanos<svg class="arrow" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </div>
 </div>
-<p class="nota">Dominio, hosting y correo quedan a tu nombre. Son tuyos desde el primer día.</p>
 </div>
 </section>
 
@@ -252,7 +292,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <p class="sec-sub">Cada web, hecha a partir de su marca.</p>
 <div class="trabajos">
 <a class="trabajo" href="https://getintervento.com" target="_blank" rel="noopener">
-<span class="media" style="background:#121014"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3vw,40px);letter-spacing:-0.04em;color:#fff">intervento<span style="color:#fe2f7e">.</span></span></span>
+<span class="media" style="background:#121014"><span class="marca-int" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-0.04em;color:#fff">intervento<span style="color:#fe2f7e">.</span></span></span>
 <span class="info"><span><h3>Intervento</h3><p>Firma de IA para negocios.</p></span><span class="ver">Ver web<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></span>
 </a>
 <a class="trabajo" href="https://brandtorevenue.agency" target="_blank" rel="noopener">
