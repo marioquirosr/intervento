@@ -48,6 +48,13 @@ img{display:block}
 @keyframes burbuja{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.burbuja{animation:none;opacity:1;transform:none}}
 
+.burbuja .fantasma{visibility:hidden}
+.burbuja .tipeo{position:absolute;inset:0;padding:inherit;white-space:pre-line}
+.burbuja .cursor{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:#fff;border-radius:2px;animation:parpadeo .9s steps(1) infinite}
+.burbuja .cursor.fuera{opacity:0;transition:opacity .4s;animation:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes parpadeo{50%{opacity:0}}
+
 /* Hero */
 .hero{background:var(--navy);color:#fff}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.18)}
@@ -170,7 +177,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <h1 class="h-big">Tu web, hecha<br>a partir de<br><span>tu marca.</span></h1>
 <a class="btn btn-lila" href="https://wa.link/f4095r" target="_blank" rel="noopener">Hablemos por WhatsApp<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </div>
-<div class="pixie"><p class="burbuja">Hola, soy Pixie.<br>Pronto sabrás más de mí.</p><video aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="pixie.png" disablepictureinpicture disableremoteplayback><source src="pixie.mp4" type="video/mp4"></video></div>
+<div class="pixie"><p class="burbuja"><span class="sr">Hola, soy Pixie. Pronto sabrás más de mí.</span><span class="fantasma" aria-hidden="true">Hola, soy Pixie.<br>Pronto sabrás más de mí.</span><span class="tipeo" aria-hidden="true"></span></p><video aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="pixie.png" disablepictureinpicture disableremoteplayback><source src="pixie.mp4" type="video/mp4"></video></div>
 </div>
 </div>
 <div class="wrap" id="como">
@@ -273,6 +280,23 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 
 <script>
 (function(){
+  var reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tipeo=document.querySelector('.burbuja .tipeo');
+  if(tipeo){
+    var texto='Hola, soy Pixie.\nPronto sabrás más de mí.';
+    if(reducir){tipeo.textContent=texto;}
+    else{
+      var txt=document.createTextNode(''), cur=document.createElement('span');
+      cur.className='cursor'; tipeo.appendChild(txt); tipeo.appendChild(cur);
+      var i=0;
+      setTimeout(function(){(function paso(){
+        if(i>texto.length){setTimeout(function(){cur.className='cursor fuera';},1600);return;}
+        txt.nodeValue=texto.slice(0,i);
+        var c=texto.charAt(i-1); i++;
+        setTimeout(paso, c==='\n'?380:(c==='.'||c===','?220:48));
+      })();},1700);
+    }
+  }
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(document.querySelectorAll('.pixie video'),function(v){v.removeAttribute('autoplay');v.pause();});}
 })();
 </script>
