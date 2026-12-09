@@ -37,9 +37,9 @@ img{display:block}
 .btn-lila:hover{background:#c3b9fa}
 .h-big{font-weight:800;letter-spacing:-0.045em;line-height:1}
 
-/* Pixie */
-.pixie{position:relative;flex:none;aspect-ratio:1}
-.pixie video,.pixie img{width:100%;height:100%;display:block;mix-blend-mode:screen;object-fit:cover}
+/* Lya */
+.lya{position:relative;flex:none;aspect-ratio:1}
+.lya video,.lya img{width:100%;height:100%;display:block;mix-blend-mode:screen;object-fit:cover}
 
 .burbuja{position:absolute;right:58%;top:8%;z-index:2;margin:0;color:#fff;font-size:15px;line-height:1.4;font-weight:600;padding:14px 18px;border-radius:22px 22px 6px 22px;white-space:nowrap;
   background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 55%,rgba(178,166,247,.14) 100%);
@@ -70,7 +70,7 @@ img{display:block}
 .hero h1{font-size:clamp(44px,6vw,72px)}
 .hero h1 span{color:var(--lila)}
 .hero .btn-lila{margin-top:36px}
-.hero .pixie{width:clamp(150px,21vw,254px);margin-right:8%}
+.hero .lya{width:clamp(150px,21vw,254px);margin-right:8%}
 .pasos-t{font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-0.03em;padding-top:8px}
 .pasos{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-bottom:64px}
 .pasos li{border-top:1px solid rgba(255,255,255,.25);padding-top:22px;display:flex;flex-direction:column;gap:10px}
@@ -132,15 +132,15 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 /* Footer */
 .foot{background:var(--navy);color:#fff;margin-top:24px}
 .foot-row{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"t p b";align-items:center;gap:32px;padding:72px 0 56px}
-.foot-row h2{grid-area:t}.foot-row .pixie{grid-area:p;justify-self:center}.foot-row .btn{grid-area:b}
+.foot-row h2{grid-area:t}.foot-row .lya{grid-area:p;justify-self:center}.foot-row .btn{grid-area:b}
 .foot h2{font-size:clamp(44px,5.6vw,72px);letter-spacing:-0.045em}
-.foot .pixie{width:clamp(120px,14vw,165px)}
+.foot .lya{width:clamp(120px,14vw,165px)}
 .foot-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding:24px 0 32px;font-size:14px;font-weight:500;color:rgba(255,255,255,.6)}
 .foot-bot a{color:#fff;font-weight:700}
 
 @media (max-width:900px){
   .nav-links{display:none}
-  .hero .pixie{margin-right:0}
+  .hero .lya{margin-right:0}
   .ventajas{grid-template-columns:1fr;gap:40px}
   .ventajas .izq{padding-right:0;border-right:0}
   .ventajas ul{padding-left:0}
@@ -162,7 +162,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
   .hero-row{flex-direction:column;align-items:stretch;padding:40px 20px 8px;gap:0}
   .hero h1{font-size:44px}
   .hero .btn-lila{margin-top:28px;align-self:flex-start}
-  .hero .pixie{align-self:center;width:200px;margin:40px 0 -10px}
+  .hero .lya{align-self:center;width:200px;margin:40px 0 -10px}
   .burbuja{right:auto;left:50%;top:-14px;transform:translate(-50%,8px) scale(.96);font-size:14px;padding:11px 16px;border-radius:20px;transform-origin:bottom center;animation-name:burbuja-m}
   @keyframes burbuja-m{to{opacity:1;transform:translate(-50%,0)}}
   .pasos-t{font-size:24px;padding-top:16px}
@@ -193,7 +193,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
   .trabajo p{font-size:14px}
   .foot-row{padding:56px 0 40px}
   .foot h2{font-size:40px}
-  .foot .pixie{width:110px}
+  .foot .lya{width:110px}
   .foot-row .btn{width:100%;justify-content:center;font-size:18px!important}
   .foot-bot{flex-direction:column;align-items:flex-start;gap:12px}
 }
@@ -219,7 +219,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <h1 class="h-big">Tu web, hecha<br>a partir de<br><span>tu marca.</span></h1>
 <a class="btn btn-lila" href="https://wa.link/f4095r" target="_blank" rel="noopener">Hablemos por WhatsApp<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </div>
-<div class="pixie"><p class="burbuja"><span class="sr">Hola, soy Pixie. Pronto sabrás más de mí.</span><span class="fantasma" aria-hidden="true">Hola, soy Pixie.<br>Pronto sabrás más de mí.</span><span class="tipeo" aria-hidden="true"></span></p><video aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="pixie.png" disablepictureinpicture disableremoteplayback><source src="pixie.mp4" type="video/mp4"></video></div>
+<div class="lya"><p class="burbuja"><span class="sr">Hola, soy Lya. Pronto sabrás más de mí.</span><span class="fantasma" aria-hidden="true">Hola, soy Lya.<br>Pronto sabrás más de mí.</span><span class="tipeo" aria-hidden="true"></span></p><video aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="lya.png" disablepictureinpicture disableremoteplayback><source src="lya.mp4" type="video/mp4"></video></div>
 </div>
 </div>
 <div class="wrap" id="como">
@@ -312,7 +312,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <div class="wrap">
 <div class="foot-row">
 <h2 class="h-big">¿Hacemos<br>la tuya?</h2>
-<div class="pixie" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="pixie.png" disablepictureinpicture disableremoteplayback><source src="pixie.mp4" type="video/mp4"></video></div>
+<div class="lya" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="lya.png" disablepictureinpicture disableremoteplayback><source src="lya.mp4" type="video/mp4"></video></div>
 <a class="btn btn-lila" style="min-height:60px;font-size:20px;padding:0 30px" href="https://wa.link/f4095r" target="_blank" rel="noopener">Hablemos por WhatsApp<svg class="arrow" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </div>
 <div class="foot-bot">
@@ -327,7 +327,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
   var reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var tipeo=document.querySelector('.burbuja .tipeo');
   if(tipeo){
-    var texto='Hola, soy Pixie.\nPronto sabrás más de mí.';
+    var texto='Hola, soy Lya.\nPronto sabrás más de mí.';
     if(reducir){tipeo.textContent=texto;}
     else{
       var txt=document.createTextNode(''), cur=document.createElement('span');
@@ -341,7 +341,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
       })();},1700);
     }
   }
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(document.querySelectorAll('.pixie video'),function(v){v.removeAttribute('autoplay');v.pause();});}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(document.querySelectorAll('.lya video'),function(v){v.removeAttribute('autoplay');v.pause();});}
 })();
 </script>
 </body>
