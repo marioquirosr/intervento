@@ -47,7 +47,8 @@ img{display:block}
   border:1px solid rgba(255,255,255,.28);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.35),0 0 24px rgba(110,150,255,.18);
   text-shadow:0 1px 2px rgba(0,0,0,.25);
-  opacity:0;transform:translateY(8px) scale(.96);transform-origin:bottom right;animation:burbuja .5s ease-out 1.2s forwards}
+  opacity:0;transform:translateY(8px) scale(.96);transform-origin:bottom right}
+.burbuja.ver{animation:burbuja .5s ease-out forwards}
 .burbuja::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.25),transparent 55%)}
 @keyframes burbuja{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.burbuja{animation:none;opacity:1;transform:none}}
@@ -135,6 +136,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 .foot-row h2{grid-area:t}.foot-row .lya{grid-area:p;justify-self:center}.foot-row .btn{grid-area:b}
 .foot h2{font-size:clamp(44px,5.6vw,72px);letter-spacing:-0.045em}
 .foot .lya{width:clamp(120px,14vw,165px)}
+.foot .burbuja{right:50%;top:-22%}
 .foot-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding:24px 0 32px;font-size:14px;font-weight:500;color:rgba(255,255,255,.6)}
 .foot-bot a{color:#fff;font-weight:700}
 
@@ -163,7 +165,9 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
   .hero h1{font-size:44px}
   .hero .btn-lila{margin-top:28px;align-self:flex-start}
   .hero .lya{align-self:center;width:200px;margin:40px 0 -10px}
-  .burbuja{right:auto;left:50%;top:-14px;transform:translate(-50%,8px) scale(.96);font-size:14px;padding:11px 16px;border-radius:20px;transform-origin:bottom center;animation-name:burbuja-m}
+  .hero .burbuja{right:auto;left:50%;top:-14px;transform:translate(-50%,8px) scale(.96);font-size:14px;padding:11px 16px;border-radius:20px;transform-origin:bottom center}
+  .hero .burbuja.ver{animation-name:burbuja-m}
+  @media (prefers-reduced-motion:reduce){.hero .burbuja{transform:translate(-50%,0)}}
   @keyframes burbuja-m{to{opacity:1;transform:translate(-50%,0)}}
   .pasos-t{font-size:24px;padding-top:16px}
   .pasos{grid-template-columns:1fr;gap:0;margin-top:12px;padding-bottom:48px}
@@ -194,6 +198,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
   .foot-row{padding:56px 0 40px}
   .foot h2{font-size:40px}
   .foot .lya{width:110px}
+  .foot .burbuja{right:4%;top:auto;bottom:88%;font-size:13px;padding:10px 14px;border-radius:18px 18px 6px 18px}
   .foot-row .btn{width:100%;justify-content:center;font-size:18px!important}
   .foot-bot{flex-direction:column;align-items:flex-start;gap:12px}
 }
@@ -219,7 +224,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <h1 class="h-big">Tu web, hecha<br>a partir de<br><span>tu marca.</span></h1>
 <a class="btn btn-lila" href="https://wa.link/f4095r" target="_blank" rel="noopener">Hablemos por WhatsApp<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </div>
-<div class="lya"><p class="burbuja"><span class="sr">Hola, soy Lya. Pronto sabrás más de mí.</span><span class="fantasma" aria-hidden="true">Hola, soy Lya.<br>Pronto sabrás más de mí.</span><span class="tipeo" aria-hidden="true"></span></p><video aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="lya.png" disablepictureinpicture disableremoteplayback><source src="lya.mp4" type="video/mp4"></video></div>
+<div class="lya"><p class="burbuja" data-texto="Hola, soy Lya.|Bienvenido a Webly."><span class="sr">Hola, soy Lya. Bienvenido a Webly.</span><span class="fantasma" aria-hidden="true">Hola, soy Lya.<br>Bienvenido a Webly.</span><span class="tipeo" aria-hidden="true"></span></p><video aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="lya.png" disablepictureinpicture disableremoteplayback><source src="lya.mp4" type="video/mp4"></video></div>
 </div>
 </div>
 <div class="wrap" id="como">
@@ -312,7 +317,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <div class="wrap">
 <div class="foot-row">
 <h2 class="h-big">¿Hacemos<br>la tuya?</h2>
-<div class="lya" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="lya.png" disablepictureinpicture disableremoteplayback><source src="lya.mp4" type="video/mp4"></video></div>
+<div class="lya"><p class="burbuja" data-texto="Espero que podamos|trabajar juntos."><span class="sr">Espero que podamos trabajar juntos.</span><span class="fantasma" aria-hidden="true">Espero que podamos<br>trabajar juntos.</span><span class="tipeo" aria-hidden="true"></span></p><video aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="lya.png" disablepictureinpicture disableremoteplayback><source src="lya.mp4" type="video/mp4"></video></div>
 <a class="btn btn-lila" style="min-height:60px;font-size:20px;padding:0 30px" href="https://wa.link/f4095r" target="_blank" rel="noopener">Hablemos por WhatsApp<svg class="arrow" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </div>
 <div class="foot-bot">
@@ -325,21 +330,27 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <script>
 (function(){
   var reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tipeo=document.querySelector('.burbuja .tipeo');
-  if(tipeo){
-    var texto='Hola, soy Lya.\nPronto sabrás más de mí.';
-    if(reducir){tipeo.textContent=texto;}
-    else{
-      var txt=document.createTextNode(''), cur=document.createElement('span');
-      cur.className='cursor'; tipeo.appendChild(txt); tipeo.appendChild(cur);
-      var i=0;
-      setTimeout(function(){(function paso(){
-        if(i>texto.length){setTimeout(function(){cur.className='cursor fuera';},1600);return;}
-        txt.nodeValue=texto.slice(0,i);
-        var c=texto.charAt(i-1); i++;
-        setTimeout(paso, c==='\n'?380:(c==='.'||c===','?220:48));
-      })();},1700);
-    }
+  function hablar(b){
+    var tipeo=b.querySelector('.tipeo'), texto=b.getAttribute('data-texto').replace('|','\n');
+    b.classList.add('ver');
+    if(reducir){tipeo.textContent=texto;return;}
+    var txt=document.createTextNode(''), cur=document.createElement('span');
+    cur.className='cursor'; tipeo.appendChild(txt); tipeo.appendChild(cur);
+    var i=0;
+    setTimeout(function paso(){
+      if(i>texto.length){setTimeout(function(){cur.className='cursor fuera';},1600);return;}
+      txt.nodeValue=texto.slice(0,i);
+      var c=texto.charAt(i-1); i++;
+      setTimeout(paso, c==='\n'?380:(c==='.'||c===','?220:48));
+    },500);
+  }
+  var burbujas=[].slice.call(document.querySelectorAll('.burbuja'));
+  if(burbujas[0]) setTimeout(function(){hablar(burbujas[0]);},1200);
+  if(burbujas[1]){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.disconnect();setTimeout(function(){hablar(burbujas[1]);},400);}});},{threshold:.7});
+      io.observe(burbujas[1].parentNode);
+    } else hablar(burbujas[1]);
   }
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(document.querySelectorAll('.lya video'),function(v){v.removeAttribute('autoplay');v.pause();});}
 })();
