@@ -356,7 +356,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
     } else hablar(burbujas[1]);
   }
   [].forEach.call(document.querySelectorAll('.lya video'),function(v){
-    if(reducir) return;
+    if(reducir){v.removeAttribute('autoplay');v.pause();return;}
     v.muted=true; v.defaultMuted=true; v.playsInline=true;
     v.addEventListener('playing',function(){v.classList.add('on');});
     function intentar(){var p=v.play(); if(p&&p.catch) p.catch(function(){});}
