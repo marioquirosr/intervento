@@ -39,7 +39,10 @@ img{display:block}
 
 /* Lya */
 .lya{position:relative;flex:none;aspect-ratio:1}
-.lya video,.lya img{width:100%;height:100%;display:block;mix-blend-mode:screen;object-fit:cover}
+.lya video,.lya .lya-img{width:100%;height:100%;display:block;mix-blend-mode:screen;object-fit:cover}
+.lya video{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.lya video.on{opacity:1}
+.lya video::-webkit-media-controls,.lya video::-webkit-media-controls-start-playback-button,.lya video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 
 .burbuja{position:absolute;right:58%;top:8%;z-index:2;margin:0;color:#fff;font-size:15px;line-height:1.4;font-weight:600;padding:14px 18px;border-radius:22px 22px 6px 22px;white-space:nowrap;
   background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 55%,rgba(178,166,247,.14) 100%);
@@ -224,7 +227,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <h1 class="h-big">Tu web, hecha<br>a partir de<br><span>tu marca.</span></h1>
 <a class="btn btn-lila" href="https://wa.link/f4095r" target="_blank" rel="noopener">Hablemos por WhatsApp<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </div>
-<div class="lya"><p class="burbuja" data-texto="Hola, mucho gusto, soy Lya.|Te doy la bienvenida a Webly."><span class="sr">Hola, mucho gusto, soy Lya. Te doy la bienvenida a Webly.</span><span class="fantasma" aria-hidden="true">Hola, mucho gusto, soy Lya.<br>Te doy la bienvenida a Webly.</span><span class="tipeo" aria-hidden="true"></span></p><video aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="lya.png" disablepictureinpicture disableremoteplayback><source src="lya.mp4" type="video/mp4"></video></div>
+<div class="lya"><p class="burbuja" data-texto="Hola, mucho gusto, soy Lya.|Te doy la bienvenida a Webly."><span class="sr">Hola, mucho gusto, soy Lya. Te doy la bienvenida a Webly.</span><span class="fantasma" aria-hidden="true">Hola, mucho gusto, soy Lya.<br>Te doy la bienvenida a Webly.</span><span class="tipeo" aria-hidden="true"></span></p><img class="lya-img" src="lya.png" alt="" aria-hidden="true"><video aria-hidden="true" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback><source src="lya.mp4" type="video/mp4"></video></div>
 </div>
 </div>
 <div class="wrap" id="como">
@@ -317,7 +320,7 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
 <div class="wrap">
 <div class="foot-row">
 <h2 class="h-big">¿Hacemos<br>la tuya?</h2>
-<div class="lya"><p class="burbuja" data-texto="Espero que podamos|trabajar juntos."><span class="sr">Espero que podamos trabajar juntos.</span><span class="fantasma" aria-hidden="true">Espero que podamos<br>trabajar juntos.</span><span class="tipeo" aria-hidden="true"></span></p><video aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="lya.png" disablepictureinpicture disableremoteplayback><source src="lya.mp4" type="video/mp4"></video></div>
+<div class="lya"><p class="burbuja" data-texto="Espero que podamos|trabajar juntos."><span class="sr">Espero que podamos trabajar juntos.</span><span class="fantasma" aria-hidden="true">Espero que podamos<br>trabajar juntos.</span><span class="tipeo" aria-hidden="true"></span></p><img class="lya-img" src="lya.png" alt="" aria-hidden="true"><video aria-hidden="true" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback><source src="lya.mp4" type="video/mp4"></video></div>
 <a class="btn btn-lila" style="min-height:60px;font-size:20px;padding:0 30px" href="https://wa.link/f4095r" target="_blank" rel="noopener">Hablemos por WhatsApp<svg class="arrow" style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </div>
 <div class="foot-bot">
@@ -352,7 +355,15 @@ hr.sep{border:0;border-top:1.5px solid var(--linea);margin:0}
       io.observe(burbujas[1].parentNode);
     } else hablar(burbujas[1]);
   }
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(document.querySelectorAll('.lya video'),function(v){v.removeAttribute('autoplay');v.pause();});}
+  [].forEach.call(document.querySelectorAll('.lya video'),function(v){
+    if(reducir) return;
+    v.muted=true; v.defaultMuted=true; v.playsInline=true;
+    v.addEventListener('playing',function(){v.classList.add('on');});
+    function intentar(){var p=v.play(); if(p&&p.catch) p.catch(function(){});}
+    intentar();
+    ['touchstart','scroll','click'].forEach(function(ev){window.addEventListener(ev,function f(){if(v.paused)intentar();window.removeEventListener(ev,f);},{passive:true});});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused)intentar();});
+  });
 })();
 </script>
 </body>
